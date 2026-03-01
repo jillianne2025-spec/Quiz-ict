@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ICT Quiz - Student Version</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f5f0e6; /* beige background */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.container{
+    background:#fffaf0;
+    width:380px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h2{
+    color:#8b6f47;
+}
+
+button{
+    width:100%;
+    padding:8px;
+    margin:5px 0;
+    border:1px solid #c8b89d;
+    background:#f0e6d2;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e0d3b8;
+}
+
+.correct{
+    background:#4CAF50 !important;
+    color:white;
+}
+
+.wrong{
+    background:#f44336 !important;
+    color:white;
+}
+
+#startBtn, #restartBtn{
+    background:#c2a878;
+    color:white;
+    border:none;
+}
+
+#startBtn:hover, #restartBtn:hover{
+    background:#a68a5f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>ICT Quiz Game</h2>
+
+    <div id="startScreen">
+        <button id="startBtn" onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <div id="quizScreen" style="display:none;">
+        <p id="question"></p>
+        <div id="choices"></div>
+        <p id="score"></p>
+    </div>
+
+    <div id="endScreen" style="display:none;">
+        <h3>Finished!</h3>
+        <p id="finalScore"></p>
+        <button id="restartBtn" onclick="restartQuiz()">Restart</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+{
+    question: "1. What does ICT mean?",
+    choices: ["Information and Communication Technology",
+              "Internet Control Tool",
+              "Integrated Computer Tech",
+              "Information Control Terminal"],
+    correct: 0
+},
+{
+    question: "2. Which is an input device?",
+    choices: ["Monitor", "Keyboard", "Speaker", "Printer"],
+    correct: 1
+},
+{
+    question: "3. What is the brain of the computer?",
+    choices: ["RAM", "Hard Drive", "CPU", "Mouse"],
+    correct: 2
+},
+{
+    question: "4. Which software is used to create documents?",
+    choices: ["Photoshop", "Microsoft Word", "Chrome", "Excel"],
+    correct: 1
+},
+{
+    question: "5. HTML is mainly used to?",
+    choices: ["Create web pages",
+              "Edit videos",
+              "Play games",
+              "Store files"],
+    correct: 0
+}
+];
+
+let current = 0;
+let score = 0;
+
+function startQuiz(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("quizScreen").style.display="block";
+    showQuestion();
+}
+
+function showQuestion(){
+    let q = questions[current];
+    document.getElementById("question").innerText = q.question;
+    document.getElementById("choices").innerHTML="";
+    
+    q.choices.forEach((choice,index)=>{
+        let btn = document.createElement("button");
+        btn.innerText = choice;
+        btn.onclick = ()=>checkAnswer(index,btn);
+        document.getElementById("choices").appendChild(btn);
+    });
+
+    document.getElementById("score").innerText="Score: " + score;
+}
+
+function checkAnswer(index,btn){
+    let correctIndex = questions[current].correct;
+    let buttons = document.querySelectorAll("#choices button");
+
+    buttons.forEach(b=>b.disabled=true);
+
+    if(index===correctIndex){
+        btn.classList.add("correct");
+        score++;
+    }else{
+        btn.classList.add("wrong");
+        buttons[correctIndex].classList.add("correct");
+    }
+
+    setTimeout(()=>{
+        current++;
+        if(current<questions.length){
+            showQuestion();
+        }else{
+            endQuiz();
+        }
+    },1000);
+}
+
+function endQuiz(){
+    document.getElementById("quizScreen").style.display="none";
+    document.getElementById("endScreen").style.display="block";
+    document.getElementById("finalScore").innerText="Your Score: "+score+" / 5";
+}
+
+function restartQuiz(){
+    current=0;
+    score=0;
+    document.getElementById("endScreen").style.display="none";
+    document.getElementById("startScreen").style.display="block";
+}
+</script>
+
+</body>
+</html>
